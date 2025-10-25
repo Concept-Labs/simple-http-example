@@ -1,0 +1,37 @@
+{
+    "/": {
+        "@extends": "global.layouts.phtml",
+
+        "type": "\\Concept\\SimpleHttp\\Layout\\Component\\Phtml\\Phtml",
+        "plugins": {
+        "raw": {
+            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\RawPlugin"
+        },
+        "escape": {
+            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\EscapePlugin"
+        },
+        "uppercase": {
+            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\UppercasePlugin"
+        },
+        "json": {
+            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\JsonPlugin"
+        }
+    },
+
+
+        "resources": "${VENDOR}/concept-labs/simple-http-example/resources/",
+        "template": "hello-world/page.phtml",
+        "context": {
+            "pageTitle": "Simple Hello World Example"
+        }
+    },
+    "/head": {
+        "template": "hello-world/head.phtml"
+    },
+    "/body": {
+        "template": "hello-world/body.phtml"
+    },
+    "/body/main": {
+        "template": "hello-world/body-main.phtml"
+    }
+}

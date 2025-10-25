@@ -1,0 +1,22 @@
+{
+    "route": {
+        "/simple-hello-world-example": {
+            "method": [
+                "GET"
+            ],
+            "handler": {
+                "preference": "\\Concept\\SimpleHttpExample\\Request\\Handler\\SimpleHelloWorld",
+                "layout":  "@include(layout.json)",
+                "middleware": {
+                    "hello-world-middleware": {
+                        "preference": "\\Concept\\SimpleHttpExample\\Request\\Handler\\Middleware\\HelloWorldMiddleware",
+                        "config": {
+                            "greeting": "Hello",
+                            "name": "World"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

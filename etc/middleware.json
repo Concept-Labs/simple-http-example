@@ -1,0 +1,10 @@
+{
+    "router": "@include(router.json)",
+
+    
+    "concept-labs/simple-http-example:404": {
+        "preference": "Concept\\SimpleHttpExample\\Response\\NotFound",
+        "priority": -998
+    }
+    
+}

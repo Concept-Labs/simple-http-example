@@ -1,0 +1,21 @@
+{
+    "test_reference": {
+        "type": "service",
+        "id": "Concept\\SimpleHttpExample\\Classes\\SomeDependencyServiceInterface"
+    },
+    "preference": {
+        "Concept\\SimpleHttpExample\\Classes\\SomeDependencyServiceInterface": {
+            "class": "Concept\\SimpleHttpExample\\Classes\\SomeDependencyService"
+        },
+        "Concept\\SimpleHttpExample\\Classes\\SomeService": {
+            "shared": true,
+            "weak": true,
+            "config": {
+                "someConfigValue": "This is a config value from sdi.json"
+            },
+            "arguments": {
+                "arg1": 123
+            }
+        }
+    }
+}

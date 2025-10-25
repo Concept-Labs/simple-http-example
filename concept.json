@@ -1,0 +1,5 @@
+{
+    "singularity": "@include(etc/sdi.json)",
+    "middleware": "@include(etc/middleware.json)",
+    "event-bus": "@include(etc/event-bus.json)"
+}
