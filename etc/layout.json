@@ -1,22 +1,22 @@
 {
     "/": {
-        "@extends": "global.layouts.phtml",
+        "s@extends": "layouts.phtml",
 
         "type": "\\Concept\\SimpleHttp\\Layout\\Component\\Phtml\\Phtml",
         "plugins": {
-        "raw": {
-            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\RawPlugin"
+            "raw": {
+                "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\RawPlugin"
+            },
+            "escape": {
+                "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\EscapePlugin"
+            },
+            "uppercase": {
+                "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\UppercasePlugin"
+            },
+            "json": {
+                "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\JsonPlugin"
+            }
         },
-        "escape": {
-            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\EscapePlugin"
-        },
-        "uppercase": {
-            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\UppercasePlugin"
-        },
-        "json": {
-            "preference": "\\Concept\\SimpleHttp\\Layout\\Component\\Plugin\\JsonPlugin"
-        }
-    },
 
 
         "resources": "${VENDOR}/concept-labs/simple-http-example/resources/",

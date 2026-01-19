@@ -1,5 +1,5 @@
 {
-    "router": "@include(router.json)",
+    "simple-router": "@include(router.json)",
 
     
     "concept-labs/simple-http-example:404": {

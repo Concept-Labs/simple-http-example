@@ -1,27 +1,47 @@
 <?php
 namespace Concept\SimpleHttpExample\Request\Handler;
 
+use Concept\Http\App\Config\AppConfigInterface;
 use Concept\SimpleHttp\Handler\PageHandler;
+use Concept\SimpleHttp\Layout\LayoutBuilderInterface;
 use Concept\SimpleHttp\Request\SimpleRequestInterface;
+use Concept\Singularity\Contract\Initialization\InjectableInterface;
+use Concept\Singularity\Plugin\Attribute\Injector;
+use Psr\EventDispatcher\EventDispatcherInterface;
 
-class SimpleHelloWorld extends PageHandler
+class SimpleHelloWorld extends PageHandler implements InjectableInterface
 {
+    public function __construct(
+        SimpleRequestInterface $simpleRequest,
+        AppConfigInterface $appConfig,
+        private LayoutBuilderInterface $layoutBuilder,
+        private EventDispatcherInterface $eventDispatcher
+    ) {
+        parent::__construct($simpleRequest, $appConfig, $layoutBuilder);
+    }
+
+    #[Injector]
+    public function depends(EventDispatcherInterface $eventDispatcher): void
+    {
+        $this->eventDispatcher = $eventDispatcher;
+    }
+
     /**
      * The simple handler method that returns a simple HTML response.
      *
      * @return static
      */
-    public function act(SimpleRequestInterface $request): static
+    public function act(SimpleRequestInterface $request): void
     {
-         $expression = new \Concept\Expression\Expression();
+//          $expression = new \Concept\Expression\Expression();
 
-        $expression->push('SELECT', 'column');
+//         $expression->push('SELECT', 'column');
         
         
-        $prototype = $expression->prototype();
-        $prototype->push('FROM', 'table');
+//         $prototype = $expression->prototype();
+//         $prototype->push('FROM', 'table');
 
-echo "<hr>";
+// echo "<hr>";
             //die((string)$expression);
 
         $this->getLayout()       
@@ -40,6 +60,5 @@ echo "<hr>";
         //     ->header(HeaderUtilInterface::HEADER_CONTENT_TYPE, HeaderUtilInterface::CONTENT_TYPE_HTML)
         //     ->body('<html><body><h1>Simple hello world</h1></body></html>');
 
-        return $this;
     }
 }
